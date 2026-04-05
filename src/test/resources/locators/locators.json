@@ -1,0 +1,96 @@
+{
+  "_açıklama": "XPath değerlerini uygulamayı inceleyerek kendiniz doldurun.",
+  "_format":   "Step'lerde kullanım: locators@bölüm.anahtarAdı",
+
+  "login": {
+    "usernameInput":   "//input[@data-testid='formItem-email']",
+    "passwordInput":   "//input[@data-testid='formItem-password']",
+    "loginButton":     "//button[@data-testid='form-submit']",
+    "smsCodeInputs":   "//input[contains(@class,'code-input-content')]",
+    "smsVerifyButton": "//button[text()='ONAYLA VE GİRİŞ YAP']",
+    "errorMessage":    ""
+  },
+
+  "home": {
+    "islemlerButton":    "//p[text()='İşlemler']",
+    "testIslemleriButton":   "//p[text()='Test İşlemleri']"
+  },
+
+  "posDefinition": {
+    "menuPosManagement":        "//menu//p[text()='Tanımlamalar']",
+    "addPosButtonInside":       "//button[text()='Ekle']",
+    "addPosButton":             "//a[@href='/tanimlamalar/pos-yonetimi/pos-tanimlama']",
+    "bankSelectDropdown":       "//div[@data-testid='formItem-bankId']",
+    "bankIngDropdown":          "//li//div[text()='ING Bank']",
+    "posNameInput":             "//input[@data-testid='formItem-name']",
+    "posStatusInput":           "//div[@data-testid='formItem-isActive']",
+    "posStatusActive":          "//li[@data-value='true']",
+    "posModeDropdown":          "//div[@data-testid='formItem-posModeType']",
+    "posModeTestEnv":           "//ul//li//div[text()='Test ortam']",
+    "inputMember1":             "//input[@data-testid='formItem-posConnectionParameters.0.value']",
+    "inputMember2":             "//input[@data-testid='formItem-posConnectionParameters.1.value']",
+    "inputMember3":             "//input[@data-testid='formItem-posConnectionParameters.2.value']",
+    "posTypeDropdown":          "//div[@data-testid='formItem-posType']",
+    "cardTypesDropdown":        "//div[@data-testid='formItem-cardAccountType']",
+    "cardTypesAll":             "//div[text()='Tümü']",
+    "3DTypeDropdown":           "//div[@data-testid='formItem-pos3DType']",
+    "3DTypeAlwaysNone":         "//li[@data-value='1']//div",
+    "scrollToBottomLocator":    "//div[@data-testid='formItem-posInstalmentCommercial']//span[text()='Ticari Kartlar']",
+    "instalmentPersonalButtons": "//div[@data-testid='formItem-posInstalmentPersonal']//div[@class='toggleButtonGroup-container']//div",
+    "instalmentCommercialButtons": "//div[@data-testid='formItem-posInstalmentCommercial']//div[@class='toggleButtonGroup-container']//div",
+    "savePosSubmitButton":      "//button[@type='submit']",
+    "posTypeStandard":          "//li//div[text()='Standart']"
+  },
+
+  "commission": {
+    "posNameCells":              "//table//tr//td[@data-label='POS Adı']",
+    "detailButton":              ".//button[@data-testid='tableRowAction-detail']",
+    "allRateInputs":             "//table[@class='table table-pivot']//input",
+    "commissionsButton":         "//button[text()='Komisyonlar']",
+    "addCommissionsButton":      "(//button[text()='Ekle'])[2]",
+    "commissionsToggle":         "//label[@data-testid='formItem-defineDifferentValuesForCommercialCards']",
+    "saveCommissionsButton":     "//header//button[text()='Kaydet']",
+    "commissionNameInput":       "(//input[@data-testid='formItem-name'])[2]",
+    "commissionDateInput":       "//div[@data-testid='formItem-startDate']//input",
+    "isSuccessPopUp":            "//p[text()='İşlem Başarılı']",
+    "closeCommissionsScreenIcon":"//span[@class='icon icon-is-size-regular drawer-xmark']"
+  },
+
+  "testTransaction": {
+    "addTransactionButton":  "//button[text()='Ekle']",
+    "transactionAmount":     "//input[@data-testid='formItem-amount']",
+    "orderId":               "//input[@data-testid='formItem-orderNumber']",
+    "phoneNumber":           "//input[@data-testid='formItem-phoneNumber']",
+    "bankaInput":            "//label[normalize-space()='Banka']/parent::div//input",
+    "iNGLabel":              "//div[normalize-space()='ING Bank']/parent::li",
+    "posSelectInput":        "//label[text()='POS']/parent::div//input",
+    "examplePosSelect":      "//div[contains(text(),'POSDENEME')]",
+    "cardNumberInput":       "//input[@data-testid='formItem-cardNumber']",
+    "cardHolderInput":       "//input[@data-testid='formItem-cardHolderName']",
+    "expireDateInput":       "//input[@data-testid='formItem-cardExpire']",
+    "cvvNumberInput":        "//input[@data-testid='formItem-cardCvv2']",
+    "placeOrder3DButton":    "//button[text()='Satış (3D)']",
+    "referenceNumberInput":  "//input[@data-testid='formItem-referenceNumber']",
+    "successMessage":        ""
+  },
+
+  "transactionReport": {
+    "menuTransactionReports":       "",
+    "filterCardNumber":             "",
+    "applyFilterButton":            "",
+    "clearFilterButton":            "",
+    "transactionTableRows":         "",
+    "firstTransactionDetailLink":   "",
+    "detailAmount":                 "",
+    "detailCardNumber":             "",
+    "detailStatus":                 ""
+  },
+
+  "common": {
+    "pageLoader":      "",
+    "toastSuccess":    "",
+    "toastError":      "",
+    "confirmButton":   "",
+    "cancelButton":    ""
+  }
+}
