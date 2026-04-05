@@ -36,7 +36,7 @@ octet-automation/
             ├── features/
             │   └── RegressionTestSuite.feature
             ├── locators/
-            │   └── locators.json             ← XPath'leri siz doldurursunuz
+            │   └── locators.json             
             └── logback.xml
 ```
 
@@ -48,7 +48,6 @@ octet-automation/
 
 ```bash
 mvn test -Dtest=SingleTestRunner -Dtag=@TR-001
-mvn test -Dtest=SingleTestRunner -Dtag=@TR-005
 ```
 
 **IntelliJ IDEA:**
@@ -72,13 +71,8 @@ Run → Edit Configurations → + → JUnit
 
 | Tag       | Senaryo                                      |
 |-----------|----------------------------------------------|
-| `@TR-001` | Login ve SMS doğrulama                       |
-| `@TR-002` | Banka entegrasyon parametresi ekleme         |
-| `@TR-003` | POS tanımlama ve kart/taksit konfigürasyonu  |
-| `@TR-004` | Komisyon tanımlama                           |
-| `@TR-005` | 3D Secure test ödemesi                       |
-| `@TR-006` | İşlem raporu filtreleme ve doğrulama         |
-| `@TR-007` | Uçtan uca tam akış                           |
+| `@TR-001` | Uçtan uca case akışı                    |
+
 
 ---
 
@@ -89,7 +83,7 @@ ElementHelper.click("locators@login.loginButton");
 ElementHelper.type("locators@posDefinition.bankSelectDropdown", "QNB Finansbank");
 ```
 
-`locators/locators.json` içindeki boş değerleri uygulamanın gerçek XPath'leriyle doldurun.
+`locators/locators.json`
 
 ---
 
