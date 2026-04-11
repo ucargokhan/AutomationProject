@@ -171,6 +171,37 @@ public class CommonSteps {
         ElementHelper.type(locatorRef, value);
     }
 
+    @And("{string} elementinin değeri temizlenir gelismis")
+    public void elementDegeriTemizlenirGelismis(String locatorRef) {
+        log.info("Smart clear: {}", locatorRef);
+
+        WebElement element = ElementHelper.waitVisible(locatorRef);
+
+        try {
+            element.clear();
+            log.debug("Cleared using .clear()");
+        } catch (Exception e) {
+            log.warn("Clear failed, fallback to select-all + delete: {}", e.getMessage());
+        }
+
+        // Her durumda garanti temizlik (React vs. için)
+        String os = System.getProperty("os.name").toLowerCase();
+        org.openqa.selenium.Keys modifier =
+                os.contains("mac") ? org.openqa.selenium.Keys.COMMAND : org.openqa.selenium.Keys.CONTROL;
+
+        try {
+            element.click();
+            element.sendKeys(org.openqa.selenium.Keys.chord(modifier, "a"));
+            element.sendKeys(org.openqa.selenium.Keys.DELETE);
+            log.debug("Cleared using select-all + delete");
+        } catch (Exception e) {
+            log.warn("Keyboard clear failed, fallback to JS: {}", e.getMessage());
+
+            ((org.openqa.selenium.JavascriptExecutor) DriverManager.getDriver())
+                    .executeScript("arguments[0].value='';", element);
+        }
+    }
+
     @And("{string} elementinin değeri temizlenir")
     public void elementDegeriTemizlenir(String locatorRef) {
         log.info("Clear: {}", locatorRef);
@@ -444,5 +475,16 @@ public class CommonSteps {
             input.sendKeys(String.valueOf(code.charAt(i)));
             log.debug("Typed '{}' into input[{}]", code.charAt(i), i);
         }
+    }
+
+    @And("{string} olarak 8 haneli sayısal değer üretilip context'e kaydedilir")
+    public void sekizHaneliSayisalDegerUretilir(String contextKey) {
+        String value = String.valueOf(
+                java.util.concurrent.ThreadLocalRandom.current()
+                        .nextInt(10000000, 100000000) // 8 haneli garanti
+        );
+
+        ctx.set(contextKey, value);
+        log.info("Generated 8-digit value '{}' and saved to context['{}']", value, contextKey);
     }
 }
